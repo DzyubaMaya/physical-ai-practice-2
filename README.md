@@ -69,6 +69,20 @@ Python, MuJoCo, MuJoCo Playground, PPO (RSL-RL), PyTorch, JAX, TensorBoard, Pand
 
 Полная таблица: `results/experiments.csv`.
 
+### Изменения в коде и команды запуска
+
+Обучение шло в Colab: ячейка ноутбука вызывала `train.py` с флагами. Флаги весов награды выполняют присваивание до `registry.load(...)`, флаг `--learning_rate` — после `build_runner_cfg(...)` и до создания `OnPolicyRunner`. Общие настройки всех запусков: `NUM_ENVS = 1024`, `--seed 1`.
+
+| Эксперимент | Изменения в коде | Команда запуска |
+|---|---|---|
+| baseline | — | `python3 train.py --exp_name baseline --num_envs 1024` |
+| max_iters_half | — | `python3 train.py --exp_name max_iters_half --num_envs 1024 --max_iters 500` |
+| box_target_strong | `env_cfg.reward_config.scales.box_target = 40.0` | `python3 train.py --exp_name box_target_strong --num_envs 1024 --box_target 40.0` |
+| qpos_strong | `env_cfg.reward_config.scales.robot_target_qpos = 30.0` | `python3 train.py --exp_name qpos_strong --num_envs 1024 --robot_target_qpos 30.0` |
+| learning_rate_low | `cfg_dict["algorithm"]["learning_rate"] = 0.0003` | `python3 train.py --exp_name learning_rate_low --num_envs 1024 --learning_rate 0.0003` |
+
+Точные команды каждого запуска сохранены в `results/evidence/<experiment>/command.txt`.
+
 ## Графики
 
 ![Кривые обучения](results/plots/learning_curves.png)
@@ -88,6 +102,8 @@ Python, MuJoCo, MuJoCo Playground, PPO (RSL-RL), PyTorch, JAX, TensorBoard, Pand
 Сокращение `max_iters` с 1001 до 500 уменьшило время обучения и почти не изменило mean reward и SR. Усиление `box_target` подняло награду обучения, но захвата и доставки не дало. Усиление `robot_target_qpos` дало самую высокую награду обучения при почти неподвижной руке и SR 0/10. В этой серии только `learning_rate_low` научился брать кубик.
 
 Baseline при `num_envs=1024` завершился с SR 0/10. Это ограничение серии указано явно: сравнение идёт относительно адаптированного baseline.
+
+**Вывод по четырём заданным запускам.** По SR ни одна из трёх модификаций не отличилась от baseline: все четыре запуска дали 0/10. По mean_reward сильнее всех выделяется `qpos_strong` (+3836.45), но это число нельзя сравнивать с baseline напрямую: при изменённых весах mean_reward считается по другой функции награды. Поэтому сильнее всего на поведение повлиял `qpos_strong`, и это видно по независимому признаку: среднее смещение суставов 0.024 рад против 0.840 рад у baseline, рука почти не двигается. Модификация масштаба изменила в основном время обучения, а `box_target_strong` поднял награду обучения без захвата кубика. Ответ на вопрос «что повлияло сильнее» зависит от метрики: по mean_reward — `qpos_strong`, по SR — различий нет, а реальное выполнение задачи показывает только SR.
 
 ## Итоговые выводы
 

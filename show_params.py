@@ -1,4 +1,4 @@
-"""Вывод фактических параметров среды PandaPickCube и PPO."""
+
 
 from __future__ import annotations
 
