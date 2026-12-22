@@ -1,0 +1,23 @@
+{
+  "experiment": "learning_rate_low",
+  "parameter": "learning_rate",
+  "default_value": 0.001,
+  "experiment_value": 0.0003,
+  "code_change": "learning_rate: 0.001 → 0.0003",
+  "mean_reward": 1093.2347412109375,
+  "training_time_sec": 1554.206910610199,
+  "successful_episodes": 4,
+  "total_episodes": 10,
+  "success_rate": 40.0,
+  "mean_final_distance": 0.06033419296688973,
+  "status": "completed",
+  "num_envs": 1024,
+  "max_iters": 1001,
+  "learning_rate": 0.0003,
+  "reward_scales": {
+    "gripper_box": 4.0,
+    "box_target": 8.0,
+    "no_floor_collision": 0.25,
+    "robot_target_qpos": 0.3
+  }
+}

@@ -1,0 +1,2 @@
+python3 train.py --exp_name box_target_strong --num_envs 1024 --max_iters 1001 --box_target 40.0 --seed 1 --save_interval 50
+/usr/bin/python3 -u evaluate.py --checkpoint logs/box_target_strong/model_1000.pt --experiment box_target_strong --episodes 10 --seed 42 --preview-episodes 2 --output-dir logs/box_target_strong

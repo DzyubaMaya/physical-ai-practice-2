@@ -1,0 +1,2 @@
+python3 train.py --exp_name baseline --num_envs 1024 --max_iters 1001 --seed 1 --save_interval 50
+/usr/bin/python3 -u evaluate.py --checkpoint logs/baseline/model_1000.pt --experiment baseline --episodes 10 --seed 42 --preview-episodes 2 --output-dir logs/baseline

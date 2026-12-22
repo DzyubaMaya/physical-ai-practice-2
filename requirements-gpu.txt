@@ -1,0 +1,17 @@
+# Стек для своей Linux-машины с NVIDIA GPU.
+# Важно: ставить только один CUDA-вариант JAX.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.8.0
+playground[learning]==0.1.0
+rsl-rl-lib==5.0.1
+jax==0.6.2
+jaxlib==0.6.2
+jax-cuda12-plugin==0.6.2
+mujoco==3.5.0
+mujoco-mjx==3.5.0
+numpy==2.2.6
+imageio[ffmpeg]==2.37.3
+tensorboard==2.21.0
+matplotlib
+pandas
+pytest

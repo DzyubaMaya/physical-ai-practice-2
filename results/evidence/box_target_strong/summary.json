@@ -1,0 +1,23 @@
+{
+  "experiment": "box_target_strong",
+  "parameter": "box_target",
+  "default_value": 8.0,
+  "experiment_value": 40.0,
+  "code_change": "box_target: 8.0 → 40.0",
+  "mean_reward": 945.2542724609375,
+  "training_time_sec": 1643.8169181346893,
+  "successful_episodes": 0,
+  "total_episodes": 10,
+  "success_rate": 0.0,
+  "mean_final_distance": 0.36792296735678975,
+  "status": "completed",
+  "num_envs": 1024,
+  "max_iters": 1001,
+  "learning_rate": 0.001,
+  "reward_scales": {
+    "gripper_box": 4.0,
+    "box_target": 40.0,
+    "no_floor_collision": 0.25,
+    "robot_target_qpos": 0.3
+  }
+}

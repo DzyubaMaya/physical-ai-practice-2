@@ -1,0 +1,23 @@
+{
+  "experiment": "learning_rate_low",
+  "num_envs": 1024,
+  "max_iters": 1001,
+  "seed": 1,
+  "device": "cuda:0",
+  "learning_rate": 0.0003,
+  "learning_rate_schedule": "adaptive",
+  "reward_scales": {
+    "gripper_box": 4.0,
+    "box_target": 8.0,
+    "no_floor_collision": 0.25,
+    "robot_target_qpos": 0.3
+  },
+  "started_at": "2026-12-21T13:48:33",
+  "command": "python3 train.py --exp_name learning_rate_low --num_envs 1024 --max_iters 1001 --learning_rate 0.0003 --seed 1 --save_interval 50",
+  "finished_at": "2026-12-21T14:14:30",
+  "training_seconds": 1554.206910610199,
+  "training_time_sec": 1554.206910610199,
+  "mean_reward": 1093.2347412109375,
+  "resume_count": 0,
+  "status": "completed"
+}

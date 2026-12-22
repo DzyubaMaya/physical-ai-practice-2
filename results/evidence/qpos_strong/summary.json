@@ -1,0 +1,23 @@
+{
+  "experiment": "qpos_strong",
+  "parameter": "robot_target_qpos",
+  "default_value": 0.3,
+  "experiment_value": 30.0,
+  "code_change": "robot_target_qpos: 0.3 → 30.0",
+  "mean_reward": 4527.69287109375,
+  "training_time_sec": 1453.9807262420654,
+  "successful_episodes": 0,
+  "total_episodes": 10,
+  "success_rate": 0.0,
+  "mean_final_distance": 0.36795684510510707,
+  "status": "completed",
+  "num_envs": 1024,
+  "max_iters": 1001,
+  "learning_rate": 0.001,
+  "reward_scales": {
+    "gripper_box": 4.0,
+    "box_target": 8.0,
+    "no_floor_collision": 0.25,
+    "robot_target_qpos": 30.0
+  }
+}

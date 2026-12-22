@@ -1,0 +1,23 @@
+{
+  "experiment": "max_iters_half",
+  "parameter": "max_iters",
+  "default_value": 1001,
+  "experiment_value": 500,
+  "code_change": "max_iters: 1001 → 500",
+  "mean_reward": 693.171875,
+  "training_time_sec": 903.0108134746552,
+  "successful_episodes": 0,
+  "total_episodes": 10,
+  "success_rate": 0.0,
+  "mean_final_distance": 0.3679568436492075,
+  "status": "completed",
+  "num_envs": 1024,
+  "max_iters": 500,
+  "learning_rate": 0.001,
+  "reward_scales": {
+    "gripper_box": 4.0,
+    "box_target": 8.0,
+    "no_floor_collision": 0.25,
+    "robot_target_qpos": 0.3
+  }
+}

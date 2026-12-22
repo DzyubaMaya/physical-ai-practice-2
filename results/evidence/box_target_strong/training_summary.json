@@ -1,0 +1,23 @@
+{
+  "experiment": "box_target_strong",
+  "num_envs": 1024,
+  "max_iters": 1001,
+  "seed": 1,
+  "device": "cuda:0",
+  "learning_rate": 0.001,
+  "learning_rate_schedule": "adaptive",
+  "reward_scales": {
+    "gripper_box": 4.0,
+    "box_target": 40.0,
+    "no_floor_collision": 0.25,
+    "robot_target_qpos": 0.3
+  },
+  "started_at": "2026-12-21T12:46:44",
+  "command": "python3 train.py --exp_name box_target_strong --num_envs 1024 --max_iters 1001 --box_target 40.0 --seed 1 --save_interval 50",
+  "finished_at": "2026-12-21T13:14:10",
+  "training_seconds": 1643.8169181346893,
+  "training_time_sec": 1643.8169181346893,
+  "mean_reward": 945.2542724609375,
+  "resume_count": 0,
+  "status": "completed"
+}
